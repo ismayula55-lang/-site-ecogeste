@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Écogestes — Un geste, un impact pour la planète</title>
+  <meta name="description" content="Découvrez des écogestes simples, illustrés et ludiques pour protéger la planète au quotidien. Quiz, memory, défis du jour et ressources.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== PRELOADER ===== -->
+  <div id="preloader" class="preloader">
+    <div class="loader-content">
+      <i class="fa-solid fa-leaf loader-icon"></i>
+      <div class="loader-text">Chargement en cours...</div>
+      <div class="loader-bar-bg">
+        <div class="loader-bar" id="loader-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav id="main-nav" aria-label="Navigation principale">
+    <div class="nav-container">
+      <a href="#" class="nav-logo" id="nav-logo-link">🌿 Écogestes</a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Ouvrir le menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <!-- Populated by main.js from content.js -->
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ===== SECTION — ACCUEIL ===== -->
+    <section id="accueil" class="page active" aria-label="Page d'accueil">
+      <div class="hero">
+        <div class="hero-media" id="hero-media">
+          <!-- Hero image/video injected by main.js -->
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="particles" id="hero-particles"></div>
+        <div class="hero-content">
+          <h1 id="hero-titre" class="animate-stagger-1"></h1>
+          <p class="hero-subtitle animate-stagger-2" id="hero-soustitre"></p>
+          <div class="hero-buttons animate-stagger-3">
+            <button class="btn btn-primary btn-large" id="btn-ecogestes" data-page="ecogestes"></button>
+            <button class="btn btn-secondary btn-large" id="btn-jeux" data-page="jeux"></button>
+          </div>
+          <div class="hero-explanation animate-stagger-3" id="hero-explanation">
+            <!-- Explanation paragraphs injected by main.js -->
+          </div>
+        </div>
+        <div class="scroll-indicator" id="scroll-indicator" aria-label="Défiler vers le bas">
+          <i class="fa-solid fa-chevron-down"></i>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SECTION — ÉCOGESTES ===== -->
+    <section id="ecogestes" class="page" aria-label="Page Écogestes">
+      <div class="section-container">
+        <div class="section-header fade-in">
+          <h2 id="ecogestes-titre"></h2>
+          <p class="section-subtitle" id="ecogestes-soustitre"></p>
+        </div>
+        <div id="ecogestes-categories">
+          <!-- Categories + cards injected by main.js -->
+        </div>
+        <div class="section-footer fade-in">
+          <button class="btn btn-primary" id="btn-defi-link" data-page="defi"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SECTION — DÉFI DU JOUR ===== -->
+    <section id="defi" class="page" aria-label="Page Défi du jour">
+      <div class="section-container">
+        <div class="section-header fade-in">
+          <h2 id="defi-titre"></h2>
+          <p class="section-subtitle" id="defi-soustitre"></p>
+        </div>
+        <div class="defi-card fade-in" id="defi-card">
+          <div class="defi-media" id="defi-media">
+            <!-- Défi image/video injected by main.js -->
+          </div>
+          <p class="defi-texte" id="defi-texte"></p>
+          <button class="btn btn-primary btn-large" id="btn-relever-defi">
+            <!-- Text from content.js -->
+          </button>
+          <div class="defi-success" id="defi-success" hidden>
+            <span class="defi-check">✓</span>
+            <p id="defi-message-reussite"></p>
+          </div>
+          <button class="btn btn-secondary btn-large" id="btn-defi-suivant" hidden></button>
+          <p class="defi-compteur" id="defi-compteur"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SECTION — PETITS JEUX ===== -->
+    <section id="jeux" class="page" aria-label="Page Petits jeux">
+      <div class="section-container">
+        <div class="section-header fade-in">
+          <h2 id="jeux-titre"></h2>
+        </div>
+
+        <div class="harmonized-grid">
+          <!-- ── Bloc Quiz écogestes ── -->
+          <div class="glass-card fade-in" id="quiz-block">
+            <h3 id="quiz-titre" class="harmonized-title" style="margin-bottom: 8px;"></h3>
+            <p class="section-subtitle" id="quiz-soustitre" style="text-align: center; margin-bottom: 28px;"></p>
+            <div id="quiz-container">
+              <!-- Quiz questions injected by main.js -->
+            </div>
+            <div id="quiz-result" hidden>
+              <p id="quiz-score-text"></p>
+              <button class="btn btn-primary" id="quiz-restart"></button>
+            </div>
+          </div>
+
+          <!-- ── Bloc Jeu du Tri Sélectif ── -->
+          <div class="glass-card fade-in" id="tri-block">
+            <h3 id="tri-titre" class="harmonized-title" style="margin-bottom: 8px;"></h3>
+            <p class="section-subtitle" id="tri-soustitre" style="text-align: center; margin-bottom: 28px;"></p>
+            <div id="tri-container">
+              <div id="tri-item-display" class="tri-item-display">
+                 <span id="tri-item-icon"></span>
+                 <p id="tri-item-name"></p>
+                 <div id="tri-feedback" hidden></div>
+              </div>
+              <div id="tri-bins" class="tri-bins">
+                 <!-- Bins injected by JS -->
+              </div>
+            </div>
+            <div id="tri-result" hidden>
+              <p id="tri-score-text"></p>
+              <button class="btn btn-primary" id="tri-restart"></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── Bloc Memory des écogestes ── -->
+        <div class="glass-card fade-in" id="memory-block">
+          <h3 id="memory-titre" class="harmonized-title" style="margin-bottom: 8px;"></h3>
+          <p class="section-subtitle" id="memory-soustitre" style="text-align: center; margin-bottom: 28px;"></p>
+          <div class="memory-grid" id="memory-grid">
+            <!-- Memory cards injected by main.js -->
+          </div>
+          <div id="memory-result" hidden>
+            <p id="memory-victory-text"></p>
+            <button class="btn btn-primary" id="memory-restart"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SECTION — RESSOURCES & MES GESTES ===== -->
+    <section id="ressources" class="page" aria-label="Page Ressources et mes gestes">
+      <div class="section-container">
+        <div class="section-header fade-in">
+          <h2 id="ressources-titre"></h2>
+          <p class="section-subtitle" id="ressources-soustitre"></p>
+        </div>
+
+        <div class="harmonized-grid">
+          <!-- Colonne 1 : Mes Gestes & Liens -->
+          <div class="ressources-col">
+            <div class="ressources-form fade-in glass-card">
+              <h3 id="ressources-label-h3" class="harmonized-title"></h3>
+              <textarea id="mes-gestes-textarea" rows="6"></textarea>
+              <div class="ressources-actions">
+                <button class="btn btn-primary" id="btn-enregistrer"></button>
+                <button class="btn btn-secondary" id="btn-partager"></button>
+                <button class="btn btn-secondary" id="btn-voir-ressources"></button>
+              </div>
+              <div class="save-feedback" id="save-feedback" hidden>✓ Gestes enregistrés !</div>
+              <div id="ressources-list" class="ressources-list" hidden>
+                <!-- Injected by main.js -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Colonne 2 : Bilan Écolo -->
+          <div class="ressources-col">
+            <div class="bilan-section fade-in glass-card" id="bilan-section">
+               <h3 id="bilan-titre" class="harmonized-title"></h3>
+               <p class="section-subtitle" id="bilan-soustitre"></p>
+               <div id="bilan-checklist" class="bilan-checklist"></div>
+               <div class="bilan-progress-container">
+                  <div id="bilan-progress-bar" class="bilan-progress-bar"></div>
+               </div>
+               <p id="bilan-resultat" class="bilan-resultat"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Galerie Inspirations (Pleine largeur) -->
+        <div class="galerie-section fade-in glass-card" style="margin-top: 30px;">
+          <h3 id="galerie-titre" class="harmonized-title"></h3>
+          <div class="galerie-grid" id="galerie-grid">
+            <!-- Gallery images injected by main.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SECTION — À PROPOS / CRÉDITS ===== -->
+    <section id="apropos" class="page" aria-label="Page À propos">
+      <div class="section-container">
+        <div class="section-header fade-in">
+          <h2 id="apropos-titre"></h2>
+          <p class="section-subtitle" id="apropos-soustitre"></p>
+        </div>
+        <div class="apropos-content fade-in" id="apropos-content">
+          <!-- Paragraphs injected by main.js -->
+        </div>
+        <div class="section-footer fade-in">
+          <button class="btn btn-primary" id="btn-retour-accueil" data-page="accueil"></button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer id="site-footer">
+    <div class="footer-container">
+      <p>🌿 Écogestes — Un geste, un impact pour la planète</p>
+      <p class="footer-small">Site créé pour sensibiliser aux écogestes au quotidien.</p>
+    </div>
+  </footer>
+
+  <!-- Modal Quitter -->
+  <div id="quit-modal" class="modal-overlay" hidden>
+    <div class="modal-content glass-card">
+      <h3 class="harmonized-title" style="margin-bottom: 12px;">Quitter l'application ?</h3>
+      <p style="text-align: center; margin-bottom: 24px; color: var(--text);">Êtes-vous sûr de vouloir quitter votre session éco-gestes ?</p>
+      <div style="display: flex; gap: 16px; justify-content: center;">
+        <button class="btn btn-secondary" id="btn-cancel-quit">Annuler</button>
+        <button class="btn btn-primary" id="btn-confirm-quit" style="background: #e74c3c; border-color: #e74c3c; box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);">Vraiment Quitter</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="content.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
