@@ -137,7 +137,7 @@ document.addEventListener('DOMContentLoaded', () => {
   quitLi.appendChild(quitBtn);
   navLinks.appendChild(quitLi);
 
-  function navigateTo(pageId) {
+  function navigateTo(pageId, isPopState = false) {
     pages.forEach(p => p.classList.remove('active'));
     const target = document.getElementById(pageId);
     if (target) {
@@ -145,6 +145,11 @@ document.addEventListener('DOMContentLoaded', () => {
       target.style.animation = 'none';
       target.offsetHeight; // reflow
       target.style.animation = '';
+
+      // Mise à jour de l'historique si ce n'est pas un retour arrière
+      if (!isPopState) {
+        window.history.pushState({ pageId }, "", "#" + pageId);
+      }
     }
     // Update nav active state
     navLinks.querySelectorAll('a').forEach(a => {
@@ -163,6 +168,19 @@ document.addEventListener('DOMContentLoaded', () => {
     // Trigger fade-in animations
     setTimeout(() => observeFadeIns(), 100);
   }
+
+  // Gestion du bouton "Précédent" du navigateur
+  window.addEventListener('popstate', (e) => {
+    if (e.state && e.state.pageId) {
+      navigateTo(e.state.pageId, true);
+    } else {
+      // Retour par défaut à l'accueil si pas d'état (ex: premier chargement)
+      navigateTo('accueil', true);
+    }
+  });
+
+  // État initial pour le premier chargement
+  window.history.replaceState({ pageId: 'accueil' }, "", "#accueil");
 
   // Nav click handlers
   navLinks.addEventListener('click', (e) => {
