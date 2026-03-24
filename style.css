@@ -26,6 +26,11 @@
   --font: 'Outfit', system-ui, -apple-system, sans-serif;
 }
 
+html, body {
+  overflow-x: hidden;
+  width: 100%;
+}
+
 *, *::before, *::after {
   margin: 0;
   padding: 0;
@@ -1409,7 +1414,12 @@ body {
   }
 
   .galerie-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: 1fr;
+  }
+
+  .ressources-grid,
+  .jeux-grid {
+    grid-template-columns: 1fr;
   }
 
   .ressources-actions {
